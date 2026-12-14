@@ -1,6 +1,11 @@
+import java.util.concurrent.BrokenBarrierException;
+import java.util.concurrent.CyclicBarrier;
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class App {
+    static int contador;
     public static void main(String[] args) throws Exception {
-        System.out.println("Inicio: "+ Thread.currentThread().getName());
+        //System.out.println("Inicio: "+ Thread.currentThread().getName());
         //runEjemplo1();
         //runEjemplo2();
         /**
@@ -10,6 +15,38 @@ public class App {
          */
         //runEjemplo3();
         runEjemplo4();
+        /* 
+        CyclicBarrier barrera= new CyclicBarrier(2);
+        AtomicInteger seguro= new AtomicInteger();
+        Runnable tarea= ()->{
+            int anterior = contador;
+            try {
+                barrera.await();
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return ;
+            }catch(BrokenBarrierException e){
+                throw new IllegalStateException(e);
+
+            }
+            contador= anterior +1;
+            seguro.incrementAndGet();
+        };
+        Thread a = new Thread(tarea);
+        Thread b= new Thread(tarea);
+        a.start();
+        b.start();
+        a.join();
+        b.join();
+        System.out.println("Sin operacion atomica: "+ contador);
+        System.out.println("Con AtomicInteger: "+ seguro.get());
+        */
+        
+        
+    
+        
+
+
     }
 
     private static void runEjemplo4() throws InterruptedException{
